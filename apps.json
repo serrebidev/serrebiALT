@@ -17,6 +17,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.8.5",
+          "buildVersion": "43",
+          "date": "2026-11-30",
+          "localizedDescription": "Programme reminders, Continue watching, Previous and Next episode with optional autoplay, subtitle timing, Back and Forward 10 seconds and Time, and Add to Calendar for upcoming programmes.",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/Accessible-IPTV-Client-iOS/releases/download/v0.8.5/AccessibleIPTV-0.8.5-iOS.ipa",
+          "size": 27590738,
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "0.8.4",
           "buildVersion": "42",
           "date": "2026-11-24",
