@@ -17,6 +17,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.8.9",
+          "buildVersion": "47",
+          "date": "2026-12-01",
+          "localizedDescription": "Casting to network devices: Kodi and Sonos are found automatically, DLNA renderers, Roku and other devices can be added by address. The device plays the stream itself; pause and stop work from the phone. Roku plays HLS and MP4 only. iOS asks once for local network access, which casting requires.",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/Accessible-IPTV-Client-iOS/releases/download/v0.8.9/AccessibleIPTV-0.8.9-iOS.ipa",
+          "size": 27946051,
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "0.8.8",
           "buildVersion": "46",
           "date": "2026-12-01",
