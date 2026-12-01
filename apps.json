@@ -17,6 +17,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.8.7",
+          "buildVersion": "45",
+          "date": "2026-12-01",
+          "localizedDescription": "Recording connection limits per account, Programme Guide by Time, and Record Daily, Record Weekly and Record Series.",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/Accessible-IPTV-Client-iOS/releases/download/v0.8.7/AccessibleIPTV-0.8.7-iOS.ipa",
+          "size": 27678383,
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "0.8.6",
           "buildVersion": "44",
           "date": "2026-12-01",
