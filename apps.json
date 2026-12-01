@@ -373,6 +373,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.1.25",
+          "buildVersion": "25",
+          "date": "2026-11-30",
+          "localizedDescription": "Full text catches up with desktop BlindRSS: Sky News related-stories widgets, 9to5 and Post Millennial promotions, Rebel News profile box, The Register's teaser rail and How-To Geek style quizzes are gone; blocked pages fall back to Sky's translate route, Jina, Smry and the Wayback Machine; MP3 episodes read show notes from their ID3 tag.",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/BlindRSS-iOS/releases/download/v0.1.25/BlindRSS-0.1.25-iOS.ipa",
+          "size": 5905907,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.1.24",
           "buildVersion": "24",
           "date": "2026-11-24",
