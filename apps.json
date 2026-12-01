@@ -17,6 +17,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.8.10",
+          "buildVersion": "48",
+          "date": "2026-12-01",
+          "localizedDescription": "Named saved playback queues: save the recording playback queue under a name, load a saved queue back (loading replaces the current queue), and delete a saved queue. Up to 30 saved queues, matching the desktop app.",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/Accessible-IPTV-Client-iOS/releases/download/v0.8.10/AccessibleIPTV-0.8.10-iOS.ipa",
+          "size": 27982402,
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "0.8.9",
           "buildVersion": "47",
           "date": "2026-12-01",
