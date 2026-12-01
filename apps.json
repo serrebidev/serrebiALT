@@ -17,6 +17,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.8.8",
+          "buildVersion": "46",
+          "date": "2026-12-01",
+          "localizedDescription": "Saved programme searches: save up to 30 title or description searches; they run again after every guide import, new matches notify, and a result can schedule a recording or set a reminder. Recording library tools: rename (display only), search, sort by date/title/size, trash with restore, permanent delete, and a playback queue. Named favourite lists: up to 50 ordered lists, missing channels kept, export/import without stream addresses or credentials.",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/Accessible-IPTV-Client-iOS/releases/download/v0.8.8/AccessibleIPTV-0.8.8-iOS.ipa",
+          "size": 27884941,
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "0.8.7",
           "buildVersion": "45",
           "date": "2026-12-01",
