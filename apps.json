@@ -382,6 +382,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.1.26",
+          "buildVersion": "26",
+          "date": "2026-11-30",
+          "localizedDescription": "Articles with an embedded video or audio clip no longer read the clip's web address in the middle of the text. WordPress sites such as Windows Latest put a bare link to the .mp4 file inside the video player as a fallback, and the feed text read it out as a line of its own. It is now skipped on every site.",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/BlindRSS-iOS/releases/download/v0.1.26/BlindRSS-0.1.26-iOS.ipa",
+          "size": 5905845,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.1.25",
           "buildVersion": "25",
           "date": "2026-11-30",
