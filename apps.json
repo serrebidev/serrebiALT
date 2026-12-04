@@ -17,6 +17,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.8.11",
+          "buildVersion": "49",
+          "date": "2026-12-04",
+          "localizedDescription": "Recording, playback, guide and account fixes ported from the Python client's PR #52 (v1.152.10).",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/Accessible-IPTV-Client-iOS/releases/download/v0.8.11/AccessibleIPTV-0.8.11-iOS.ipa",
+          "size": 27983767,
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "0.8.10",
           "buildVersion": "48",
           "date": "2026-12-01",
