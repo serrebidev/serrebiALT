@@ -436,6 +436,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.1.29",
+          "buildVersion": "29",
+          "date": "2026-12-05",
+          "localizedDescription": "Three fixes from a hands-on report. Summarize no longer crashes the app: on builds without Apple's Private Cloud Compute entitlement the cloud model can crash outright instead of failing cleanly, so the cloud is now only attempted on entitled builds and every other build answers on-device. Backing out of an article is no longer laggy: the reader was re-processing the article's full HTML on every screen update, including during the back transition; the text is now prepared once per article. Podcasts play again: episodes served over plain HTTP were rejected because the app had never allowed HTTP media loads; media may now load over HTTP while feed fetching keeps strict secure connections, and the player reports failures honestly instead of announcing Playing when nothing is playing.",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/BlindRSS-iOS/releases/download/v0.1.29/BlindRSS-0.1.29-iOS.ipa",
+          "size": 5921311,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.1.27",
           "buildVersion": "27",
           "date": "2026-12-04",
