@@ -17,6 +17,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.8.13",
+          "buildVersion": "51",
+          "date": "2026-12-04",
+          "localizedDescription": "Catch-up archive offsets now shift the whole window or not at all, so a broken offset can no longer produce a wrong archive address; this also fixes a crash a non-finite or huge offset could cause. Stalker channels now need a real name and a text playback command, matching the other clients.",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/Accessible-IPTV-Client-iOS/releases/download/v0.8.13/AccessibleIPTV-0.8.13-iOS.ipa",
+          "size": 27984119,
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "0.8.12",
           "buildVersion": "50",
           "date": "2026-12-04",
