@@ -436,6 +436,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.1.27",
+          "buildVersion": "27",
+          "date": "2026-12-04",
+          "localizedDescription": "Add Feed moves existing subscriptions such as Good Vibes into the named category while keeping their episode history. Miniflux sync also applies category changes made on another device.",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/BlindRSS-iOS/releases/download/v0.1.27/BlindRSS-0.1.27-iOS.ipa",
+          "size": 5919634,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.1.26",
           "buildVersion": "26",
           "date": "2026-11-30",
