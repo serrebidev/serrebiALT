@@ -436,6 +436,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.1.30",
+          "buildVersion": "30",
+          "date": "2026-12-06",
+          "localizedDescription": "Ask Your Library now answers last-hour summary questions instead of failing. Article previews now appear in the list after the title, feed and date; turn them on or off in Settings, Reading.",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/BlindRSS-iOS/releases/download/v0.1.30/BlindRSS-0.1.30-iOS.ipa",
+          "size": 5936351,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.1.29",
           "buildVersion": "29",
           "date": "2026-12-05",
