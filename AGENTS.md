@@ -3,6 +3,7 @@
 AltStore source (apps.json) for serrebidev iOS apps. Served from https://altstore.serrebiradio.com/apps.json. That domain proxies the Forgejo raw file (deploy/nginx.conf, live at /etc/nginx/conf.d/altstore.serrebiradio.com.d/source.conf). Forgejo is the source of truth for code, .ipa releases and issues; GitHub, if it returns, is a push mirror only. Never point apps.json or app URLs back at GitHub.
 
 - Add a version: `python add_app.py App.ipa --notes "..."` (uploads to a release here via the Forgejo API; needs FORGEJO_TOKEN, the tea login token works) or with `--url` for an already hosted .ipa. Then commit + push apps.json.
+- Auto-publish: `sync_releases.py` runs every 5 min on serrebiradio (/opt/serrebiALT clone, deploy/serrebialt-sync.{service,timer}, token in /etc/serrebialt-sync.env). It adds the newest `*-iOS.ipa` of every serrebi repo's latest Forgejo release that apps.json lacks, then commits + pushes. Name iOS release assets `<App>-<version>-iOS.ipa`. Log: `journalctl -u serrebialt-sync`.
 - Versions list is newest first; AltStore treats the first entry as latest. Re-adding an existing version replaces its entry (re-host after a rebuild).
 - appPermissions must match the .ipa exactly or AltStore refuses install; add_app.py derives it.
 - Test: `python -m pytest -q`.

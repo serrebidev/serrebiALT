@@ -1,0 +1,10 @@
+[Unit]
+Description=Publish new serrebi iOS releases to the serrebiALT AltStore source
+After=network-online.target forgejo.service
+Wants=network-online.target
+[Service]
+Type=oneshot
+# FORGEJO_TOKEN=<token with write:repository> (chmod 600)
+EnvironmentFile=/etc/serrebialt-sync.env
+WorkingDirectory=/opt/serrebiALT
+ExecStart=/usr/bin/python3 /opt/serrebiALT/sync_releases.py
