@@ -8,6 +8,7 @@ Run by serrebialt-sync.timer on serrebiradio (deploy/serrebialt-sync.*).
 """
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import urllib.error
@@ -83,8 +84,8 @@ def main():
         url = asset["browser_download_url"]
         with tempfile.TemporaryDirectory() as d:
             ipa = Path(d) / asset["name"]
-            with _request(url, token) as r:
-                ipa.write_bytes(r.read())
+            with _request(url, token) as r, ipa.open("wb") as f:
+                shutil.copyfileobj(r, f)
             info, _ = add_app.read_ipa(ipa)
             if not is_current(source, info):
                 # shortcut: an older version published as a repo's latest release is re-downloaded
