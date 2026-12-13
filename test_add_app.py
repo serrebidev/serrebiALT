@@ -42,6 +42,16 @@ def test_add_reads_ipa():
     assert app["versions"][0]["minOSVersion"] == "16.0"
 
 
+def test_read_ipa_finds_ad_hoc_entitlements(tmp_path):
+    info = {"CFBundleIdentifier": "q.demo", "CFBundleExecutable": "Demo"}
+    ents = {"com.apple.security.application-groups": ["group.q.demo"]}
+    ipa = tmp_path / "Demo.ipa"
+    with zipfile.ZipFile(ipa, "w") as z:
+        z.writestr("Payload/Demo.app/Info.plist", plistlib.dumps(info))
+        z.writestr("Payload/Demo.app/Demo", b"bin " + plistlib.dumps(info) + plistlib.dumps(ents))
+    assert add_app.read_ipa(ipa)[1] == ["com.apple.security.application-groups"]
+
+
 class _ForgejoStub(BaseHTTPRequestHandler):
     seen = {}
 

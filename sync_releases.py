@@ -4,6 +4,8 @@
 
 Checks the latest release of every repo owned by OWNER. Each `*-iOS.ipa` asset
 whose URL is not in apps.json yet is downloaded and added with the release notes.
+Third-party apps in UPSTREAMS (GitHub repos) are followed too: the newest release's
+.ipa, prereleases included, is re-hosted in a release of this repo, never linked on GitHub.
 Run by serrebialt-sync.timer on serrebiradio (deploy/serrebialt-sync.*).
 """
 import json
@@ -18,6 +20,7 @@ from pathlib import Path
 import add_app
 
 OWNER = "serrebi"
+UPSTREAMS = ["Quinton1110/ReLoq-Apple"]
 
 
 def _request(url, token):
@@ -59,6 +62,29 @@ def is_current(source, info):
     return _vkey(info["CFBundleShortVersionString"]) >= _vkey(app["versions"][0]["version"])
 
 
+def upstream_pending(source, releases):
+    """(release, asset, re-host tag) for (repo, newest GitHub release) pairs whose .ipa is not re-hosted yet."""
+    known = {v["downloadURL"] for a in source["apps"] for v in a["versions"]}
+    out = []
+    for repo, rel in releases:
+        tag = f"{repo.split('/')[1]}-{rel['tag_name']}"
+        for asset in rel.get("assets", []):
+            url = f"{add_app.FORGEJO}/{add_app.REPO}/releases/download/{tag}/{asset['name']}"
+            if asset["name"].endswith(".ipa") and url not in known:
+                out.append((rel, asset, tag))
+    return out
+
+
+def upstream_releases():
+    """Newest release (prereleases included) of each UPSTREAMS repo."""
+    out = []
+    for repo in UPSTREAMS:
+        # No token: the Forgejo one must never go to GitHub; 12 calls an hour fit the anonymous limit.
+        with _request(f"https://api.github.com/repos/{repo}/releases?per_page=1", None) as r:
+            out += [(repo, rel) for rel in json.loads(r.read())]
+    return out
+
+
 def latest_releases(token):
     releases, page = [], 1
     while repos := _get(f"/users/{OWNER}/repos?limit=50&page={page}", token):
@@ -80,11 +106,14 @@ def main():
     git("pull", "-q", "--rebase")
     source = json.loads(add_app.SOURCE.read_text(encoding="utf-8"))
     added = []
-    for rel, asset in pending(source, latest_releases(token)):
+    jobs = [(rel, asset, None) for rel, asset in pending(source, latest_releases(token))]
+    jobs += upstream_pending(source, upstream_releases())
+    for rel, asset, tag in jobs:
         url = asset["browser_download_url"]
+        notes = (rel.get("body") or "").strip()
         with tempfile.TemporaryDirectory() as d:
             ipa = Path(d) / asset["name"]
-            with _request(url, token) as r, ipa.open("wb") as f:
+            with _request(url, None if tag else token) as r, ipa.open("wb") as f:
                 shutil.copyfileobj(r, f)
             info, _ = add_app.read_ipa(ipa)
             if not is_current(source, info):
@@ -92,7 +121,9 @@ def main():
                 # and skipped every run; add a seen-list if that ever happens for real.
                 print(f"skip {url}: older than listed version")
                 continue
-            app = add_app.add(source, ipa, url, (rel.get("body") or "").strip(), rel["published_at"][:10])
+            if tag:
+                url = add_app.upload(ipa, tag, notes)
+            app = add_app.add(source, ipa, url, notes, rel["published_at"][:10])
         added.append(f"{app['name']} {app['versions'][0]['version']}")
         print(f"added {added[-1]} from {url}")
     if not added:

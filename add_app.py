@@ -47,7 +47,8 @@ def read_ipa(ipa):
                     d = plistlib.loads(blob)
                 except Exception:
                     continue
-                if isinstance(d, dict) and "application-identifier" in d:
+                # Ad-hoc signed builds carry no application-identifier, only their com.apple.* keys.
+                if isinstance(d, dict) and ("application-identifier" in d or any(k.startswith("com.apple.") for k in d)):
                     entitlements |= d.keys()
         return info, sorted(entitlements - IMPLICIT_ENTITLEMENTS)
 
