@@ -667,7 +667,7 @@
       "developerName": "Quinton Williams",
       "subtitle": "ReLoq C voices as system voices.",
       "localizedDescription": "The ReLoq C speech engine's voices (Reed, Shelley, Bobby, Rocko, Glen, Sandy, Grandma and Grandpa) as system voices on iPhone and iPad, in 14 languages. They work with VoiceOver, Spoken Content and any app that uses the system voices, all on the device and offline. Open the app once, then pick a voice whose name ends in (ReLoq) in VoiceOver or Spoken Content settings.\n\nThird-party app by Quinton Williams, re-hosted here and updated automatically from each new upstream release. ReLoq C keeps the familiar character of Eloquence. Parts of its language data are transcribed from IBM Embedded ViaVoice and ETI Eloquence 6.1; that data is not covered by the app's GPL licence and will be removed if a rights holder asks.",
-      "iconURL": "",
+      "iconURL": "https://git.serrebiradio.com/serrebi/serrebiALT/raw/branch/main/docs/reloq-apple-icon.png",
       "category": "utilities",
       "screenshots": [],
       "versions": [
