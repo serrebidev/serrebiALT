@@ -705,33 +705,6 @@
         ],
         "privacy": {}
       }
-    },
-    {
-      "name": "ReLoq Apple",
-      "bundleIdentifier": "com.quinton.eloquencevoices",
-      "developerName": "serrebidev",
-      "subtitle": "",
-      "localizedDescription": "ReLoq Apple",
-      "iconURL": "",
-      "category": "utilities",
-      "screenshots": [],
-      "versions": [
-        {
-          "version": "0.1.8",
-          "buildVersion": "11",
-          "date": "2026-12-11",
-          "localizedDescription": "- Engine updated to ReLoq C 2.4.1.\n- US English abbreviations are now read by context in the engine itself: a state code is a state only in an address, so \"the TX card\" is spelled, and WI-FI, CO2, microSD, \"Ft. Worth\", \"approx. 4\" and Uber Eats' \"0 Cal.\" read right. This app's own rules for those are retired.\n- The app keeps its own rules only where the engine still needs them: a number followed by \"Cal\" without a full stop reads as calories, a state in an address is said in full with the ZIP code digit by digit, \"ft.\" or \"feat.\" before a name is \"featuring\", and \"approx.\" before a word is \"approximately\".\n- With the Abbreviation dictionary off, the engine now reads its abbreviations as written.\n- Dictionaries load faster, and numbers up to 19 digits are read as numbers.\n- Your settings and dictionaries are kept.\n\nMac copies with 0.1.4 or later get this through Check for Updates.\n\nDownloads, and the AltStore / SideStore source: https://quintonwilliams.me/reloq-apple/",
-          "downloadURL": "https://git.serrebiradio.com/serrebi/serrebiALT/releases/download/ReLoq-Apple-v0.1.8/ReLoq-Apple-0.1.8.ipa",
-          "size": 17078931,
-          "minOSVersion": "18.0"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.security.application-groups"
-        ],
-        "privacy": {}
-      }
     }
   ],
   "news": [
