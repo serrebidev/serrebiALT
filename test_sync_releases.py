@@ -1,4 +1,10 @@
-from sync_releases import is_current, pending, upstream_pending
+import plistlib
+import zipfile
+from pathlib import Path
+
+import add_app
+import sync_releases
+from sync_releases import is_current, pending, sign, upstream_pending
 
 
 def _rel(tag, when, *names):
@@ -34,4 +40,29 @@ def test_upstream_pending_rehosts_only_new_ipa():
                                                      for n in ("Voices-1.1.ipa", "Voices-1.1-mac.zip")]}),
         ("q/Voices", {"tag_name": "v1.0", "assets": [{"name": "Voices-1.0.ipa"}]}),
     ]
-    assert [(a["name"], tag) for _, a, tag in upstream_pending(source, releases)] == [("Voices-1.1.ipa", "Voices-v1.1")]
+    assert [(a["name"], tag, repo) for _, a, tag, repo in upstream_pending(source, releases)] == [
+        ("Voices-1.1.ipa", "Voices-v1.1", "q/Voices")
+    ]
+
+
+def test_sign_declares_entitlements_in_app_and_extension(monkeypatch, tmp_path):
+    ipa = tmp_path / "Demo.ipa"
+    exes = ["Payload/Demo.app/Demo", "Payload/Demo.app/PlugIns/V.appex/V"]
+    with zipfile.ZipFile(ipa, "w") as z:
+        for exe in exes:
+            folder, name = exe.rsplit("/", 1)
+            z.writestr(f"{folder}/Info.plist", plistlib.dumps({"CFBundleIdentifier": "q", "CFBundleExecutable": name}))
+            z.writestr(exe, b"bin ")
+        z.writestr("Payload/Demo.app/data.txt", b"kept")
+
+    def ldid(args, check):
+        ents = Path(next(a for a in args if a.startswith("-S"))[2:]).read_bytes()
+        Path(args[-1]).write_bytes(Path(args[-1]).read_bytes() + ents)
+
+    monkeypatch.setattr(sync_releases.subprocess, "run", ldid)
+    assert add_app.read_ipa(ipa)[1] == []
+    sign(ipa, {"com.apple.security.application-groups": ["group.q"]})
+    assert add_app.read_ipa(ipa)[1] == ["com.apple.security.application-groups"]
+    with zipfile.ZipFile(ipa) as z:
+        assert all(b"group.q" in z.read(exe) for exe in exes)
+        assert z.read("Payload/Demo.app/data.txt") == b"kept"

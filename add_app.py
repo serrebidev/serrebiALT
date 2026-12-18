@@ -26,6 +26,16 @@ IMPLICIT_ENTITLEMENTS = {"application-identifier", "com.apple.developer.team-ide
 PLIST_RE = re.compile(rb"<\?xml(?:(?!<\?xml).)*?</plist>", re.S)
 
 
+def executables(z):
+    """Yield the zip path of the main binary of the app and of each extension."""
+    names = set(z.namelist())
+    for name in z.namelist():
+        if name.endswith((".app/Info.plist", ".appex/Info.plist")):
+            exe = name.rsplit("/", 1)[0] + "/" + plistlib.loads(z.read(name)).get("CFBundleExecutable", "")
+            if exe in names:
+                yield exe
+
+
 def read_ipa(ipa):
     """Return (Info.plist dict, entitlements set) for the app and its extensions."""
     with zipfile.ZipFile(ipa) as z:
@@ -33,13 +43,7 @@ def read_ipa(ipa):
         info_name = next(n for n in names if re.fullmatch(r"Payload/[^/]+\.app/Info\.plist", n))
         info = plistlib.loads(z.read(info_name))
         entitlements = set()
-        for plist_name in names:
-            if not plist_name.endswith(".app/Info.plist") and not plist_name.endswith(".appex/Info.plist"):
-                continue
-            bundle_info = plistlib.loads(z.read(plist_name))
-            exe = plist_name.rsplit("/", 1)[0] + "/" + bundle_info.get("CFBundleExecutable", "")
-            if exe not in names:
-                continue
+        for exe in executables(z):
             # ponytail: scans the signed binary for embedded XML plists instead of parsing Mach-O;
             # use ldid/codesign output if an app ever ships entitlements in DER only.
             for blob in PLIST_RE.findall(z.read(exe)):

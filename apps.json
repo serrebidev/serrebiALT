@@ -680,23 +680,23 @@
       "tintColor": "#E8850C"
     },
     {
-      "name": "ReLoq Apple",
-      "bundleIdentifier": "com.quinton.eloquencevoices",
-      "developerName": "Quinton Williams",
+      "name": "ReLoq C",
+      "bundleIdentifier": "org.reloq.tts.apple",
+      "developerName": "Karl Eick and ReLoq C contributors",
       "subtitle": "ReLoq C voices as system voices.",
-      "localizedDescription": "The ReLoq C speech engine's voices (Reed, Shelley, Bobby, Rocko, Glen, Sandy, Grandma and Grandpa) as system voices on iPhone and iPad, in 14 languages. They work with VoiceOver, Spoken Content and any app that uses the system voices, all on the device and offline. Open the app once, then pick a voice whose name ends in (ReLoq) in VoiceOver or Spoken Content settings.\n\nThird-party app by Quinton Williams, re-hosted here and updated automatically from each new upstream release. ReLoq C keeps the familiar character of Eloquence. Parts of its language data are transcribed from IBM Embedded ViaVoice and ETI Eloquence 6.1; that data is not covered by the app's GPL licence and will be removed if a rights holder asks.",
-      "iconURL": "https://git.serrebiradio.com/serrebi/serrebiALT/raw/branch/main/docs/reloq-apple-icon.png",
+      "localizedDescription": "The official ReLoq C app: eight voices (Reed, Shelly, Bobby, Rocko, Glen, Sandy, Grandma and Grandpa) as system voices on iPhone and iPad, with 16 language choices. They work with VoiceOver, Spoken Content and any app that uses the system voices, all on the device and offline. Open the app once, then pick a voice whose name starts with ReLoq in VoiceOver or Spoken Content settings. iOS or iPadOS 17 or later is recommended.\n\nKnown limit when installed through AltStore or SideStore: changes to voice settings and dictionaries may not reach the system voices, which then use their defaults.\n\nThird-party app by the ReLoq C project, licensed under GPL version 3 or later. Signed and re-hosted here, and updated automatically from each new upstream release. It replaces ReLoq Apple in this source; a copy of ReLoq Apple that is already installed stays, but gets no more updates from here.",
+      "iconURL": "https://git.serrebiradio.com/serrebi/serrebiALT/raw/branch/main/docs/reloq-c-icon.png",
       "category": "utilities",
       "screenshots": [],
       "versions": [
         {
-          "version": "0.1.8",
-          "buildVersion": "11",
-          "date": "2026-12-11",
-          "localizedDescription": "- Engine updated to ReLoq C 2.4.1.\n- US English abbreviations are now read by context in the engine itself: a state code is a state only in an address, so \"the TX card\" is spelled, and WI-FI, CO2, microSD, \"Ft. Worth\", \"approx. 4\" and Uber Eats' \"0 Cal.\" read right. This app's own rules for those are retired.\n- The app keeps its own rules only where the engine still needs them: a number followed by \"Cal\" without a full stop reads as calories, a state in an address is said in full with the ZIP code digit by digit, \"ft.\" or \"feat.\" before a name is \"featuring\", and \"approx.\" before a word is \"approximately\".\n- With the Abbreviation dictionary off, the engine now reads its abbreviations as written.\n- Dictionaries load faster, and numbers up to 19 digits are read as numbers.\n- Your settings and dictionaries are kept.\n\nMac copies with 0.1.4 or later get this through Check for Updates.\n\nDownloads, and the AltStore / SideStore source: https://quintonwilliams.me/reloq-apple/",
-          "downloadURL": "https://git.serrebiradio.com/serrebi/serrebiALT/releases/download/ReLoq-Apple-v0.1.8/ReLoq-Apple-0.1.8.ipa",
-          "size": 17078931,
-          "minOSVersion": "18.0"
+          "version": "2.5.0",
+          "buildVersion": "2",
+          "date": "2026-12-17",
+          "localizedDescription": "First release of the official ReLoq C app for iPhone and iPad.\n\n- System voices for VoiceOver and Spoken Content: 16 language choices, eight voices each. Mainland and Taiwan Mandarin appear separately.\n- Pronunciation dictionaries: German and US English are included. US English and Spanish (Spain) alternatives can be downloaded, and personal ECI files imported.\n- American and British English: closing single quotation marks after words ending in s no longer add an extra syllable.\n- Latin American Spanish reads the letters V and W as \"uve\" and \"doble uve\" again.\n\nKnown limit when installed through AltStore or SideStore: changes to voice settings and dictionaries may not reach the system voices, which then use their defaults.",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/serrebiALT/releases/download/Reloq-C-v2.5.0/reloq-c-ios-2.5.0-unsigned.ipa",
+          "size": 36656029,
+          "minOSVersion": "16.0"
         }
       ],
       "appPermissions": {

@@ -102,6 +102,9 @@ def test_upload_creates_release_and_attaches_ipa(monkeypatch, tmp_path):
 
 
 def test_source_is_hosted_on_forgejo():
-    text = add_app.SOURCE.read_text(encoding="utf-8")
-    json.loads(text)
-    assert "github" not in text.lower()
+    source = json.loads(add_app.SOURCE.read_text(encoding="utf-8"))
+    # Release notes may link to GitHub; downloads and icons may not.
+    urls = [source["iconURL"]]
+    for app in source["apps"]:
+        urls += [app["iconURL"], *(v["downloadURL"] for v in app["versions"])]
+    assert not [u for u in urls if "github" in u.lower()]
