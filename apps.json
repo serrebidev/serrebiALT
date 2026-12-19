@@ -445,6 +445,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.1.39",
+          "buildVersion": "39",
+          "date": "2026-12-19",
+          "localizedDescription": "- Short Wave and The Indicator articles no longer break for their podcast pitches. Short Wave skips its question invite, NPR+ line, and Spotify and Apple Podcasts line in the middle of the article. The Indicator skips its Connect block (newsletter, social accounts, Planet Money book and game merch) and its NPR+ subscription line. Hidden Brain articles no longer open with \"Skip to content\" and \"Skip to footer\". Reporting and production credits around those blocks stay.",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/BlindRSS-iOS/releases/download/v0.1.39/BlindRSS-0.1.39-iOS.ipa",
+          "size": 7133296,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.1.38",
           "buildVersion": "38",
           "date": "2026-12-17",
