@@ -690,6 +690,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "2.6.1",
+          "buildVersion": "6",
+          "date": "2026-12-19",
+          "localizedDescription": "# ReLoq C 2.6.1\n\n## VoiceOver and Apple system voices\n\nOpen the ReLoq app once after upgrading. It now writes a complete settings\nsnapshot for the speech extension. Each new speech request reads it,\nincluding the selected preset's head size and breathiness, pause mode\nand synthesis rate. Changing the rate no longer requires unloading the\nvoice. The app warns if it cannot share settings.\n\nThe iOS and iPadOS IPA requires signing. Both the app and the embedded\nReLoqVoices extension must have access to the same App Group. See the\n[signing and VoiceOver check](https://github.com/hozosch/Reloq-C/blob/v2.6.1/apple/README.md#signing).\nThe macOS ZIP contains an ad-hoc signed universal app.\n\nThe settings transfer has automated coverage. Confirmation with VoiceOver\non a signed iPhone installation is still needed for [#93](https://github.com/hozosch/Reloq-C/issues/93).\n\n## Repeated symbols and emoji\n\nNVDA, Linda, SAPI5, Speech Dispatcher and the Apple voices now support\nthe same two independent options as Android. Both default to off.\nThree exclamation marks on their own can be read as “three exclamation\nmark”. Punctuation that shapes a sentence keeps its usual effect.\nExplicit spelling still reads each character.\n\nUse the synthesizer settings in NVDA or Linda, the voice settings in\nSAPI5 or Output and reading in the Apple app. For Speech Dispatcher\nset `SmartSymbols 1` and/or `SmartEmoji 1` in reloq.conf. NVDA and Linda keep their own symbol settings and dictionary replacements.\nReLoq counts only characters passed through unchanged.",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/serrebiALT/releases/download/Reloq-C-v2.6.1/reloq-c-ios-2.6.1-unsigned.ipa",
+          "size": 35620900,
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "2.6.0",
           "buildVersion": "5",
           "date": "2026-12-19",
