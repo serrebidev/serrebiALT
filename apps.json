@@ -708,6 +708,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "2.6.2",
+          "buildVersion": "7",
+          "date": "2026-12-19",
+          "localizedDescription": "# ReLoq C 2.6.2\n\n## Number reading\n\nNumber reading offers Value, Digits and Automatic. Digits starts at a configurable length of 1 to 20 digits, with 5 as the default. For example, 2026 remains a value and 12345 becomes one two three four five. Automatic recognizes labels such as “order number” and “phone number”. Monetary amounts, decimals, times and dates keep their usual reading. Android retains your existing selection. Other platforms default to Value. Only digits that reach the synthesizer can be processed.\n\nFor Speech Dispatcher, set `NumberMode value`, `NumberMode digits` or `NumberMode auto` in reloq.conf. Set `DigitThreshold 5` to read numbers of five or more digits individually in Digits mode.\n\n## iOS and iPadOS\n\n### VoiceOver without a shared App Group\n\nIf the app reports that live settings are unavailable, it cannot publish\nyour changes to the common container. Check the App Group on both targets\nfirst. If your signing service cannot provide one, you can prepare a copy\nof the unsigned release with fixed voice settings on your iPhone or iPad.\n\n1. Install ReLoq 2.6.2 or later, keep the original unsigned IPA in Files\n   and use the app preview to adjust your voice.\n2. Choose **Save IPA with settings** below the warning or under **Back up\n   and restore settings**. Select the fresh unsigned IPA from this release.\n3. Save the new IPA under its own name. Sign it with the ReLoqVoices\n   extension included, then install it. Select the matching ReLoq voice\n   in VoiceOver and compare it with the preview.\n\nThe app works locally. The new IPA contains your settings, so keep it\nprivate and only use a signing method you trust. It does not include\npersonal dictionaries. Live shared settings take precedence. Without\na shared container, repeat the export, signing and installation to change\nVoiceOver settings again. The warning concerns live updates and can\nremain visible with a working embedded profile.\n\nConfirmation on a signed device is still needed for [#93](https://github.com/hozosch/Reloq-C/issues/93).",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/serrebiALT/releases/download/Reloq-C-v2.6.2/reloq-c-ios-2.6.2-unsigned.ipa",
+          "size": 35720658,
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "2.6.1",
           "buildVersion": "6",
           "date": "2026-12-19",
