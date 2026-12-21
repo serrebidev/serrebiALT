@@ -445,6 +445,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.1.41",
+          "buildVersion": "41",
+          "date": "2026-12-20",
+          "localizedDescription": "- This American Life episodes no longer open with the show's subscription pitch and no longer end with its transcripts and privacy sign-off. The pitch (\"Become a This American Life Partner to listen ad-free and receive regular bonus episodes.\", plus its seasonal extra sentence) and the sign-off (\"Transcripts are available at thisamericanlife.org / This American Life privacy policy. / Learn more about sponsor message choices.\") are stripped from the episode show notes; the episode description and the act summaries around them stay.",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/BlindRSS-iOS/releases/download/v0.1.41/BlindRSS-0.1.41-iOS.ipa",
+          "size": 7144034,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.1.40",
           "buildVersion": "40",
           "date": "2026-12-19",
