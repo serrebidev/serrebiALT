@@ -17,6 +17,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.8.17",
+          "buildVersion": "54",
+          "date": "2026-12-22",
+          "localizedDescription": "- The Siri AI tools are on. On iOS 27.3, Siri can run the app's actions from a natural request (what is on BBC One later, record the football tonight) instead of only the fixed App Shortcut phrases. Apple allows 40 tools, so near-identical actions are merged into one tool with a choice: pause, resume or stop; send to a cast device or stop sending; start or leave SharePlay; refresh the guide or the channel lists; set or cancel a reminder; watch or download a programme; open a channel guide or a programme; and share what is playing, a programme or a recording. Every action is still in Shortcuts, and the Stop playback phrase keeps its own action.",
+          "downloadURL": "https://git.serrebiradio.com/serrebi/Accessible-IPTV-Client-iOS/releases/download/v0.8.17/AccessibleIPTV-0.8.17-iOS.ipa",
+          "size": 28040841,
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "0.8.14",
           "buildVersion": "51",
           "date": "2026-12-12",
