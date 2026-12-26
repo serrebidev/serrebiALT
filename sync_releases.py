@@ -7,6 +7,7 @@ whose URL is not in apps.json yet is downloaded and added with the release notes
 Third-party apps in UPSTREAMS (GitHub repos) are followed too: the newest release's
 .ipa, prereleases included, is re-hosted in a release of this repo, never linked on GitHub.
 Unsigned ones are ad-hoc signed with the entitlements listed there (needs `ldid` on PATH).
+Versions whose .ipa is gone (Forgejo keeps the newest releases' files only) are dropped.
 Run by serrebialt-sync.timer on serrebiradio (deploy/serrebialt-sync.*).
 """
 import json
@@ -88,8 +89,12 @@ def upstream_releases():
     out = []
     for repo in UPSTREAMS:
         # No token: the Forgejo one must never go to GitHub; 12 calls an hour fit the anonymous limit.
-        with _request(f"https://api.github.com/repos/{repo}/releases?per_page=1", None) as r:
-            out += [(repo, rel) for rel in json.loads(r.read())]
+        try:
+            with _request(f"https://api.github.com/repos/{repo}/releases?per_page=1", None) as r:
+                out += [(repo, rel) for rel in json.loads(r.read())]
+        except OSError as e:
+            # GitHub's rate limit must not hold back our own apps; the next run tries again.
+            print(f"skip {repo}: {e}")
     return out
 
 
@@ -108,6 +113,27 @@ def sign(ipa, entitlements):
                     data = binary.read_bytes()
                 dst.writestr(item, data)
         shutil.move(signed, ipa)
+
+
+def is_gone(url):
+    """True only on a definite 404: any other trouble keeps the version."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30):
+            return False
+    except urllib.error.HTTPError as e:
+        return e.code == 404
+    except OSError:
+        return False
+
+
+def drop_gone(source, gone=is_gone):
+    """Remove older versions AltStore can no longer download. The newest always stays."""
+    dropped = 0
+    for app in source["apps"]:
+        kept = app["versions"][:1] + [v for v in app["versions"][1:] if not gone(v["downloadURL"])]
+        dropped += len(app["versions"]) - len(kept)
+        app["versions"] = kept
+    return dropped
 
 
 def latest_releases(token):
@@ -153,7 +179,10 @@ def main():
             app = add_app.add(source, ipa, url, notes, rel["published_at"][:10])
         added.append(f"{app['name']} {app['versions'][0]['version']}")
         print(f"added {added[-1]} from {url}")
+    if dropped := drop_gone(source):
+        added.append(f"drop {dropped} versions without a download")
     if not added:
+        git("push", "-q")  # a commit whose push failed last time
         return
     add_app.SOURCE.write_text(json.dumps(source, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     git("add", "apps.json")

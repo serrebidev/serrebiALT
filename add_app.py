@@ -57,6 +57,20 @@ def read_ipa(ipa):
         return info, sorted(entitlements - IMPLICIT_ENTITLEMENTS)
 
 
+def read_privacy(ipa):
+    """Every privacy key AltStore checks: any *UsageDescription* key of the app or its extensions."""
+    privacy = {}
+    with zipfile.ZipFile(ipa) as z:
+        # Shortest path last, so the app's own text wins over an extension's.
+        for name in sorted(z.namelist(), key=len, reverse=True):
+            if name.endswith((".app/Info.plist", ".appex/Info.plist")):
+                for k, v in plistlib.loads(z.read(name)).items():
+                    if "UsageDescription" in k:
+                        # AltStore only decodes text here; anything else makes it reject the whole source.
+                        privacy[k] = v if isinstance(v, str) else " ".join(map(str, v.values())) if isinstance(v, dict) else str(v)
+    return privacy
+
+
 def _api(path, token, data=None, method="GET"):
     req = urllib.request.Request(
         f"{FORGEJO}/api/v1/repos/{REPO}{path}",
@@ -124,7 +138,8 @@ def add(source, ipa, url, notes, today):
             "developerName": "serrebidev",
             "subtitle": "",
             "localizedDescription": name,
-            "iconURL": "",
+            # Never empty: AltStore cannot decode "" as a URL and rejects the whole source.
+            "iconURL": source["iconURL"],
             "category": "utilities",
             "screenshots": [],
             "versions": [],
@@ -132,7 +147,7 @@ def add(source, ipa, url, notes, today):
         source["apps"].append(app)
     app["appPermissions"] = {
         "entitlements": entitlements,
-        "privacy": {k: v for k, v in info.items() if k.endswith("UsageDescription")},
+        "privacy": read_privacy(ipa),
     }
     version = {
         "version": info["CFBundleShortVersionString"],

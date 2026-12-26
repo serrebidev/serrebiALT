@@ -1,10 +1,11 @@
 import plistlib
+import urllib.error
 import zipfile
 from pathlib import Path
 
 import add_app
 import sync_releases
-from sync_releases import is_current, pending, sign, upstream_pending
+from sync_releases import drop_gone, is_current, pending, sign, upstream_pending
 
 
 def _rel(tag, when, *names):
@@ -66,3 +67,29 @@ def test_sign_declares_entitlements_in_app_and_extension(monkeypatch, tmp_path):
     with zipfile.ZipFile(ipa) as z:
         assert all(b"group.q" in z.read(exe) for exe in exes)
         assert z.read("Payload/Demo.app/data.txt") == b"kept"
+
+
+def test_drop_gone_keeps_the_newest_version():
+    source = {"apps": [{"versions": [{"downloadURL": u} for u in ("gone3", "ok2", "gone1")]}]}
+    assert drop_gone(source, lambda u: u.startswith("gone")) == 1
+    assert [v["downloadURL"] for v in source["apps"][0]["versions"]] == ["gone3", "ok2"]
+
+
+def test_is_gone_only_on_404(monkeypatch):
+    def fail(error):
+        def urlopen(*a, **k):
+            raise error
+        monkeypatch.setattr(sync_releases.urllib.request, "urlopen", urlopen)
+        return sync_releases.is_gone("https://x/a.ipa")
+
+    assert fail(urllib.error.HTTPError("u", 404, "", {}, None))
+    assert not fail(urllib.error.HTTPError("u", 502, "", {}, None))
+    assert not fail(urllib.error.URLError("down"))
+
+
+def test_github_failure_does_not_stop_our_own_apps(monkeypatch):
+    def limited(*a):
+        raise urllib.error.HTTPError("u", 403, "rate limit exceeded", {}, None)
+
+    monkeypatch.setattr(sync_releases, "_request", limited)
+    assert sync_releases.upstream_releases() == []

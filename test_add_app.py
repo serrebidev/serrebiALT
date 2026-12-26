@@ -26,13 +26,14 @@ def test_add_reads_ipa():
         with zipfile.ZipFile(ipa, "w") as z:
             z.writestr("Payload/Demo.app/Info.plist", plistlib.dumps(info))
             z.writestr("Payload/Demo.app/Demo", b"\xcf\xfa\xed\xfe junk " + plistlib.dumps(ents) + b" more")
-        source = {"apps": []}
+        source = {"iconURL": "https://x/icon.png", "apps": []}
         add(source, ipa, "https://x/Demo.ipa", "First", "2026-10-14")
         add(source, ipa, "https://x/Demo2.ipa", "Second", "2026-10-15")
         add(source, ipa, "https://x/Demo3.ipa", "", "2026-10-16")  # rebuild of same version
     app = source["apps"][0]
     assert len(source["apps"]) == 1
     assert app["name"] == "Demo"
+    assert app["iconURL"] == "https://x/icon.png"  # an empty one makes AltStore reject the whole source
     assert app["appPermissions"] == {
         "entitlements": ["com.apple.security.application-groups"],
         "privacy": {"NSMicrophoneUsageDescription": "Record audio."},
@@ -50,6 +51,20 @@ def test_read_ipa_finds_ad_hoc_entitlements(tmp_path):
         z.writestr("Payload/Demo.app/Info.plist", plistlib.dumps(info))
         z.writestr("Payload/Demo.app/Demo", b"bin " + plistlib.dumps(info) + plistlib.dumps(ents))
     assert add_app.read_ipa(ipa)[1] == ["com.apple.security.application-groups"]
+
+
+def test_read_privacy_covers_extensions_and_is_always_text(tmp_path):
+    ipa = tmp_path / "Demo.ipa"
+    with zipfile.ZipFile(ipa, "w") as z:
+        z.writestr("Payload/Demo.app/Info.plist", plistlib.dumps({
+            "NSCameraUsageDescription": "App.", "NSLocationTemporaryUsageDescriptionDictionary": {"a": "Nearby."}}))
+        z.writestr("Payload/Demo.app/PlugIns/V.appex/Info.plist", plistlib.dumps({
+            "NSCameraUsageDescription": "Extension.", "NSMicrophoneUsageDescription": "Mic."}))
+    assert add_app.read_privacy(ipa) == {
+        "NSCameraUsageDescription": "App.",
+        "NSLocationTemporaryUsageDescriptionDictionary": "Nearby.",
+        "NSMicrophoneUsageDescription": "Mic.",
+    }
 
 
 class _ForgejoStub(BaseHTTPRequestHandler):
