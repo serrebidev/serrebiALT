@@ -10,9 +10,11 @@ More serrebi projects: [projects.serrebiradio.com](https://projects.serrebiradio
 
 ## Add the source
 
-In AltStore, open Sources, tap Add, and paste:
+In AltStore Classic, open Sources, tap Add, and paste:
 
 https://altstore.serrebiradio.com/apps.json
+
+SideStore works too. AltStore PAL does not: it only takes apps notarized by Apple, and says these are "missing a marketplaceID". Without AltStore Classic or SideStore, download the `.ipa` from the app's release page and install it with another sideloading tool.
 
 ## Publish an app version
 
